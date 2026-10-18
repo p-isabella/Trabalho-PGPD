@@ -3,6 +3,7 @@ import java.util.List;
 
 public class GeradorTransacoes {
 
+
     public static List<Transacao> gerar(int quantidade) {
         List<Transacao> transacoes = new ArrayList<>(quantidade);
         String[] categorias = {"Alimentação", "Transporte", "Eletrônicos", "Saúde", "Educação"};
