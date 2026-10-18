@@ -1,26 +1,26 @@
 import java.util.List;
 
 public class CalculadoraEstatisticas {
-    int quantidade = 0;
-    double total = 0.0;
-    double maiorValor = 0.0;
 
     public GuardaEstatisticas calculaPorCategoria(List<Transacao> listaTransacoes, String categoriaAlvo) {
+        int quantidade = 0;
+        double total = 0.0;
+        double maiorValor = Double.NEGATIVE_INFINITY;
         for (Transacao t : listaTransacoes) {
             if (t.getCategoria().equalsIgnoreCase(categoriaAlvo)) {
-                this.quantidade++;
+                quantidade++;
                 double valor = t.getValor();
-                this.total += valor;
+                total += valor;
 
                 if (valor > maiorValor) {
-                    this.maiorValor = valor;
+                    maiorValor = valor;
                 }
             }
         }
         double valorMedio = 0.0;
-        if (this.quantidade > 0) {
-            valorMedio = this.total / this.quantidade;
+        if (quantidade > 0) {
+            valorMedio = total / quantidade;
         }
-        return new GuardaEstatisticas(categoriaAlvo, this.quantidade, this.total, valorMedio, this.maiorValor);
+        return new GuardaEstatisticas(categoriaAlvo, quantidade, total, valorMedio, maiorValor);
     }
 }
