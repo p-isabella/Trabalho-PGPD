@@ -23,4 +23,13 @@ public class CalculadoraEstatisticas {
         }
         return new GuardaEstatisticas(categoriaAlvo, quantidade, total, valorMedio, maiorValor);
     }
+
+    public static void mostraEstatisticas(GuardaEstatisticas dadosCategoria) {
+        System.out.printf("Categoria:       " + dadosCategoria.getCategoria());
+        System.out.println("");
+        System.out.printf("Quantidade:      %,d%n", dadosCategoria.getQuantidade());
+        System.out.printf("Total:           %,.2f%n", dadosCategoria.getTotal());
+        System.out.printf("Valor Médio:     %,.2f%n", dadosCategoria.getValorMedio());
+        System.out.printf("Maior Transação: %,.2f%n", dadosCategoria.getMaiorValor());
+    }
 }
